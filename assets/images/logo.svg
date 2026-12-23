@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="agGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8CE8E"/>
+      <stop offset="50%" stop-color="#C9A962"/>
+      <stop offset="100%" stop-color="#8A6E32"/>
+    </linearGradient>
+    <linearGradient id="agBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141D2B"/>
+      <stop offset="100%" stop-color="#0A0E14"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#agBg)" stroke="url(#agGold)" stroke-width="4"/>
+  <!-- Stylized A -->
+  <path d="M26 86 L46 32 L66 86" stroke="url(#agGold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 68 L58 68" stroke="url(#agGold)" stroke-width="7" stroke-linecap="round"/>
+  <!-- Stylized G + growth dot -->
+  <path d="M94 46 C88 34, 72 34, 68 48 C64 62, 68 82, 82 84 C92 85, 96 76, 96 66 L82 66" stroke="#F1F5F9" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="34" r="5" fill="#22C55E"/>
+</svg>
