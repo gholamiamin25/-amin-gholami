@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0E14">
+  <title>طراحی ربات تلگرام و بله | ساخت ربات اختصاصی</title>
+  <meta name="description" content="طراحی و ساخت ربات اختصاصی تلگرام و بله برای ثبت سفارش، فروش، پشتیبانی و اتوماسیون کسب‌وکار. پروژه‌های ساده با تحویل یک روز کاری.">
+  <link rel="canonical" href="https://amin-gholami.ir/services/telegram-bale-bots.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:title" content="طراحی ربات تلگرام و بله | ساخت ربات اختصاصی">
+  <meta property="og:description" content="طراحی و ساخت ربات اختصاصی تلگرام و بله برای ثبت سفارش، فروش، پشتیبانی و اتوماسیون کسب‌وکار. پروژه‌های ساده با تحویل یک روز کاری.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:url" content="https://amin-gholami.ir/services/telegram-bale-bots.html">
+  <meta property="og:image" content="https://amin-gholami.ir/assets/images/clinic-mellat-growth.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="طراحی ربات تلگرام و بله | ساخت ربات اختصاصی">
+  <meta name="twitter:description" content="اتوماسیون فروش، ثبت سفارش و پشتیبانی در تلگرام و پیام‌رسان بله با تحویل سریع پروژه‌های ساده.">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- Scoped Page Styles (aligned with amin-gholami.ir dark + gold theme) -->
+  <style>
+    :root {
+      --bot-surface: rgba(255, 255, 255, 0.03);
+      --bot-surface-hover: rgba(255, 255, 255, 0.055);
+      --bot-border: rgba(255, 255, 255, 0.09);
+      --bot-gold: #D4AF37;
+      --bot-gold-soft: rgba(212, 175, 55, 0.14);
+      --bot-gold-border: rgba(212, 175, 55, 0.35);
+      --bot-text-muted: #A6B0C3;
+      --bot-radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Breadcrumb */
+    .bot-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--bot-text-muted);
+      margin-bottom: 20px;
+    }
+    .bot-breadcrumb a { color: var(--bot-text-muted); text-decoration: none; }
+    .bot-breadcrumb a:hover { color: var(--bot-gold); }
+
+    /* Hero */
+    .bot-hero {
+      padding: 56px 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bot-hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .bot-hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.3;
+      margin: 12px 0 18px;
+    }
+    .bot-hero-lead {
+      color: var(--bot-text-muted);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+    .bot-hero-benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: grid;
+      gap: 10px;
+    }
+    .bot-hero-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.96rem;
+    }
+    .bot-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bot-gold-soft);
+      color: var(--bot-gold);
+      border: 1px solid var(--bot-gold-border);
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .bot-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--bot-gold-border);
+      background: rgba(212, 175, 55, 0.08);
+      color: #F4E096;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-outline-gold:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--bot-gold);
+      transform: translateY(-1px);
+    }
+
+    /* Visual Automation Mockup Card in Hero */
+    .bot-visual-card {
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.09), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--bot-gold-border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .bot-flow-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--bot-border);
+      font-size: 0.88rem;
+      color: var(--bot-text-muted);
+    }
+    .bot-flow-step {
+      background: rgba(10, 14, 20, 0.65);
+      border: 1px solid var(--bot-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .bot-flow-step:last-child { margin-bottom: 0; }
+    .bot-flow-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bot-gold-soft);
+      color: var(--bot-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Section Headers */
+    .bot-section { padding: 56px 0; }
+    .bot-section-alt { background: rgba(255, 255, 255, 0.015); border-top: 1px solid var(--bot-border); border-bottom: 1px solid var(--bot-border); }
+    .bot-section-head {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+    .bot-section-head h2 {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      margin-bottom: 10px;
+    }
+    .bot-section-head p {
+      color: var(--bot-text-muted);
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    /* Grids */
+    .bot-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .bot-card {
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      border-radius: var(--bot-radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .bot-card:hover {
+      border-color: var(--bot-gold-border);
+      background: var(--bot-surface-hover);
+      transform: translateY(-2px);
+    }
+    .bot-card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--bot-gold-soft);
+      border: 1px solid var(--bot-gold-border);
+      color: var(--bot-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .bot-card h3 {
+      font-size: 1.08rem;
+      margin: 0 0 8px;
+    }
+    .bot-card p {
+      color: var(--bot-text-muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin: 0 0 18px;
+      flex-grow: 1;
+    }
+    .bot-card-btn {
+      width: 100%;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--bot-gold-border);
+      background: transparent;
+      color: #F4E096;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .bot-card-btn:hover {
+      background: var(--bot-gold);
+      color: #0A0E14;
+    }
+
+    /* Comparison Grid */
+    .bot-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .bot-compare-card {
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      border-radius: var(--bot-radius);
+      padding: 24px;
+    }
+    .bot-compare-card.featured {
+      border-color: var(--bot-gold-border);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(255, 255, 255, 0.02));
+    }
+    .bot-compare-card h3 { margin: 0 0 12px; font-size: 1.15rem; }
+    .bot-clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      color: var(--bot-text-muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .bot-clean-list li {
+      position: relative;
+      padding-right: 18px;
+    }
+    .bot-clean-list li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      color: var(--bot-gold);
+      font-weight: 700;
+    }
+    .bot-note-box {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border-right: 3px solid var(--bot-gold);
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--bot-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    /* Feature Chips */
+    .bot-features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .bot-feature-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      font-size: 0.9rem;
+      color: #E8EDF5;
+    }
+    .bot-feature-chip svg { color: var(--bot-gold); flex-shrink: 0; }
+
+    /* Process Timeline */
+    .bot-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .bot-step-card {
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      border-radius: var(--bot-radius);
+      padding: 20px 16px;
+    }
+    .bot-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bot-gold-soft);
+      border: 1px solid var(--bot-gold-border);
+      color: var(--bot-gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .bot-step-card h3 { font-size: 1rem; margin: 0 0 8px; }
+    .bot-step-card p { font-size: 0.87rem; color: var(--bot-text-muted); line-height: 1.7; margin: 0; }
+
+    /* Delivery & Support 2-col */
+    .bot-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .bot-highlight-box {
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      border-radius: var(--bot-radius);
+      padding: 26px;
+    }
+    .bot-highlight-box.gold {
+      border-color: var(--bot-gold-border);
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.09), rgba(255, 255, 255, 0.02));
+    }
+
+    /* Order Form */
+    .bot-form-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .bot-form-card {
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .bot-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .bot-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .bot-field.full { grid-column: 1 / -1; }
+    .bot-field label, .bot-field-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #E8EDF5;
+    }
+    .bot-req { color: #F5B041; margin-right: 3px; }
+    .bot-input, .bot-select, .bot-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--bot-border);
+      background: rgba(10, 14, 20, 0.8);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease;
+    }
+    .bot-input:focus, .bot-select:focus, .bot-textarea:focus {
+      outline: none;
+      border-color: var(--bot-gold);
+    }
+    .bot-textarea { min-height: 125px; resize: vertical; line-height: 1.75; }
+    .bot-checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .bot-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--bot-border);
+      background: rgba(10, 14, 20, 0.55);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .bot-check-item:has(input:checked) {
+      border-color: var(--bot-gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+    .bot-check-item input { accent-color: var(--bot-gold); width: 16px; height: 16px; }
+    .bot-hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+    .bot-form-status {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      display: none;
+    }
+    .bot-form-status.error {
+      display: block;
+      background: rgba(231, 76, 60, 0.12);
+      border: 1px solid rgba(231, 76, 60, 0.4);
+      color: #F5B7B1;
+    }
+    .bot-form-status.warning {
+      display: block;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--bot-gold-border);
+      color: #F9E79F;
+    }
+    .bot-form-status.success {
+      display: block;
+      background: rgba(46, 204, 113, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.4);
+      color: #ABEBC6;
+    }
+
+    /* Bale Direct Card */
+    .bot-bale-card {
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--bot-gold-border);
+      border-radius: 20px;
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+    }
+    .bot-bale-card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .bot-bale-card p { color: var(--bot-text-muted); font-size: 0.92rem; line-height: 1.8; margin: 0 0 18px; }
+
+    /* FAQ Accordion */
+    .bot-faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 860px;
+    }
+    .bot-faq-item {
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .bot-faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: right;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .bot-faq-q span:last-child {
+      color: var(--bot-gold);
+      font-size: 1.25rem;
+      transition: transform 0.2s ease;
+    }
+    .bot-faq-item.open .bot-faq-q span:last-child { transform: rotate(45deg); }
+    .bot-faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--bot-text-muted);
+      font-size: 0.93rem;
+      line-height: 1.85;
+    }
+    .bot-faq-item.open .bot-faq-a { display: block; }
+
+    /* Internal Links Strip */
+    .bot-links-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bot-internal-link {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--bot-border);
+      color: var(--bot-text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .bot-internal-link:hover { border-color: var(--bot-gold); color: var(--bot-gold); }
+
+    /* Final CTA */
+    .bot-final-cta {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--bot-gold-border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .bot-final-cta h2 { margin: 0 0 12px; font-size: clamp(1.5rem, 2.5vw, 2.1rem); }
+    .bot-final-cta p {
+      color: var(--bot-text-muted);
+      max-width: 640px;
+      margin: 0 auto 24px;
+      line-height: 1.85;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .bot-hero-grid,
+      .bot-compare-grid,
+      .bot-split-grid,
+      .bot-form-wrap { grid-template-columns: 1fr; }
+      .bot-steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .bot-bale-card { position: static; }
+    }
+    @media (max-width: 600px) {
+      .bot-hero { padding: 36px 0; }
+      .bot-section { padding: 40px 0; }
+      .bot-form-grid,
+      .bot-checkbox-grid,
+      .bot-steps-grid { grid-template-columns: 1fr; }
+      .bot-form-card { padding: 20px; }
+      .bot-cta-group .btn,
+      .bot-cta-group .btn-outline-gold { width: 100%; justify-content: center; }
+    }
+  </style>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://amin-gholami.ir/#person",
+        "name": "امین غلامی",
+        "url": "https://amin-gholami.ir/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "صفحه اصلی", "item": "https://amin-gholami.ir/" },
+          { "@type": "ListItem", "position": 2, "name": "خدمات", "item": "https://amin-gholami.ir/services/index.html" },
+          { "@type": "ListItem", "position": 3, "name": "طراحی ربات تلگرام و بله", "item": "https://amin-gholami.ir/services/telegram-bale-bots.html" }
+        ]
+      },
+      {
+        "@type": "Service",
+        "name": "طراحی و ساخت ربات تلگرام و بله اختصاصی",
+        "serviceType": "توسعه ربات اختصاصی پیام‌رسان تلگرام و بله",
+        "provider": { "@id": "https://amin-gholami.ir/#person" },
+        "url": "https://amin-gholami.ir/services/telegram-bale-bots.html",
+        "description": "طراحی و ساخت ربات اختصاصی تلگرام و بله برای ثبت سفارش، فروش، پشتیبانی، نوبت‌دهی و اتصال به وب‌سایت و ابزارهای مدیریتی."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "ساخت ربات تلگرام یا بله چقدر زمان می‌برد؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "پروژه‌های ساده و دارای نیازمندی مشخص، تا یک روز کاری قابل تحویل هستند. پروژه‌های پیچیده‌تر پس از بررسی فنی زمان‌بندی می‌شوند." }
+          },
+          {
+            "@type": "Question",
+            "name": "آیا امکان ساخت ربات اختصاصی برای کسب‌وکار من وجود دارد؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "بله، سناریو و امکانات ربات بر اساس فرایند کاری و نیازهای کسب‌وکار شما طراحی می‌شوند؛ قابلیت‌های نهایی به امکانات فنی پلتفرم وابسته است." }
+          },
+          {
+            "@type": "Question",
+            "name": "آیا ربات می‌تواند سفارش مشتریان را ثبت کند؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "بله، امکان طراحی فرایند دریافت سفارش، ثبت اطلاعات مشتری و ارسال درخواست برای مدیر وجود دارد." }
+          },
+          {
+            "@type": "Question",
+            "name": "آیا می‌توان ربات را به سایت متصل کرد؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "در بسیاری از پروژه‌ها امکان اتصال به سایت و سرویس‌های دارای API وجود دارد. جزئیات اتصال پیش از اجرا بررسی می‌شود." }
+          },
+          {
+            "@type": "Question",
+            "name": "آیا ربات به هوش مصنوعی متصل می‌شود؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "امکان طراحی برخی فرایندهای هوشمند و اتصال به سرویس‌های هوش مصنوعی وجود دارد. نوع مدل و امکانات بر اساس نیاز پروژه تعیین می‌شود." }
+          },
+          {
+            "@type": "Question",
+            "name": "هزینه طراحی ربات چقدر است؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "هزینه به امکانات، پیچیدگی سناریو، زیرساخت و اتصالات موردنیاز بستگی دارد. پس از دریافت توضیحات پروژه، هزینه برآورد و اعلام می‌شود." }
+          },
+          {
+            "@type": "Question",
+            "name": "آیا بعد از تحویل، پشتیبانی هم ارائه می‌شود؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "بله، ۷ روز پشتیبانی رایگان برای رفع ایرادات فنی مرتبط با امکانات توافق‌شده ارائه می‌شود. خدمات توسعه و نگهداری بیشتر قابل توافق است." }
+          },
+          {
+            "@type": "Question",
+            "name": "برای سفارش ربات چه اطلاعاتی باید ارائه کنم؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "توضیح هدف ربات، فعالیت کسب‌وکار، امکانات موردانتظار و نحوه تعامل کاربران با ربات برای شروع بررسی کافی است." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/fonts/iranyekan/css/fontiran.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
+
+<div class="live-bar">
+  <div class="container live-bar-inner">
+    <div><span class="live-dot"></span><span id="liveTickerText" style="transition:opacity 0.22s ease;">amin-gholami.ir | آماده بررسی اولیه پیج، سایت یا ایده ربات شما</span></div>
+    
+  </div>
+</div>
+
+<header>
+  <div class="container nav-wrap">
+    <div class="nav-right-group">
+      <a href="../index.html" class="logo">
+        <img src="../assets/images/logo.svg" alt="لوگوی amin-gholami.ir" width="42" height="42">
+        <div>
+          امین غلامی
+          <span>amin-gholami.ir</span>
+        </div>
+      </a>
+      <nav aria-label="منوی اصلی">
+        <ul id="navList">
+          <li><a href="../index.html" class="nav-link">صفحه اصلی</a></li>
+          <li class="has-dropdown">
+            <a href="../services/index.html" class="nav-link active">خدمات ▾</a>
+            <div class="dropdown-menu">
+              <a href="../services/web-design.html">طراحی سایت و لندینگ‌پیج</a>
+              <a href="../services/seo-content.html">سئو و بازاریابی محتوایی</a>
+              <a href="../services/telegram-bale-bots.html">طراحی ربات تلگرام و بله</a>
+              <a href="../services/instagram-video-content.html">تولید محتوا اینستاگرام</a>
+            </div>
+          </li>
+          <li><a href="../portfolio.html" class="nav-link">نمونه‌کارها</a></li>
+          <li><a href="../about.html" class="nav-link">درباره من</a></li>
+          <li><a href="../blog/index.html" class="nav-link">مقالات</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="../contact.html" class="btn btn-gold header-cta" style="padding:10px 18px;">درخواست همکاری</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- 1. Hero Section -->
+  <section class="bot-hero">
+    <div class="container">
+      <nav class="bot-breadcrumb" aria-label="مسیر صفحه">
+        <a href="../index.html">صفحه اصلی</a>
+        <span>/</span>
+        <a href="../services/index.html">خدمات</a>
+        <span>/</span>
+        <span>طراحی ربات تلگرام و بله</span>
+      </nav>
+
+      <div class="bot-hero-grid">
+        <div>
+          <span class="tag">اتوماسیون فروش و پشتیبانی</span>
+          <h1>طراحی و ساخت ربات تلگرام و بله اختصاصی</h1>
+          <p class="bot-hero-lead">
+            با طراحی ربات اختصاصی، بخشی از فرایندهای فروش، ثبت سفارش، پاسخگویی و پشتیبانی کسب‌وکارتان را خودکار کنید. متناسب با نیازتان، ربات تلگرام یا بله طراحی می‌کنم تا مشتریان راحت‌تر ارتباط بگیرند و درخواست‌ها بدون پیگیری دستی ثبت و مدیریت شوند.
+          </p>
+          <ul class="bot-hero-benefits">
+            <li><span class="bot-check">✓</span> طراحی اختصاصی متناسب با نیاز کسب‌وکار (نه قالب‌های محدود آماده)</li>
+            <li><span class="bot-check">✓</span> تحویل پروژه‌های ساده در یک روز کاری</li>
+            <li><span class="bot-check">✓</span> امکان توسعه و اتصال به وب‌سایت، Google Sheets و ابزارهای دیگر</li>
+          </ul>
+          <div class="bot-cta-group">
+            <a href="#order-form" class="btn btn-gold" data-track="click_order_cta">ثبت سفارش ساخت ربات</a>
+            <a href="https://ble.ir/asanrobo" target="_blank" rel="noopener" class="btn-outline-gold" data-bale-link data-track="click_bale_cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2a1 1 0 0 0 1.254 1.254l3.032-.892A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1.2 14.2a.9.9 0 0 1-.636-.264l-2.6-2.6a.9.9 0 1 1 1.272-1.272l1.964 1.964 4.364-4.364a.9.9 0 1 1 1.272 1.272l-5 5a.9.9 0 0 1-.636.264z"/></svg>مشاوره و ثبت درخواست در بله</a>
+          </div>
+        </div>
+
+        <aside class="bot-visual-card" aria-label="نمونه جریان کاری ربات سفارش‌گیری">
+          <div class="bot-flow-head">
+            <span>جریان خودکار دریافت سفارش</span>
+            <span style="color:var(--bot-gold);">تلگرام / بله</span>
+          </div>
+          <div class="bot-flow-step">
+            <span class="bot-flow-icon">۱</span>
+            <div><strong>انتخاب خدمت یا محصول</strong><br><span style="color:var(--bot-text-muted);">مشتری از منوی تعاملی گزینه موردنظرش را انتخاب می‌کند.</span></div>
+          </div>
+          <div class="bot-flow-step">
+            <span class="bot-flow-icon">۲</span>
+            <div><strong>ثبت اطلاعات و توضیحات</strong><br><span style="color:var(--bot-text-muted);">دریافت شماره تماس، جزئیات سفارش یا زمان رزرو.</span></div>
+          </div>
+          <div class="bot-flow-step">
+            <span class="bot-flow-icon">۳</span>
+            <div><strong>ارسال فوری برای مدیر و ذخیره</strong><br><span style="color:var(--bot-text-muted);">ثبت در دیتابیس/شیت و صدور کد پیگیری برای مشتری.</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Bot Types -->
+  <section class="bot-section bot-section-alt" id="bot-types">
+    <div class="container">
+      <div class="bot-section-head">
+        <h2>چه ربات‌هایی می‌توانم برای شما بسازم؟</h2>
+        <p>متناسب با مدل کسب‌وکار و نیاز مشتریان، می‌توانید یکی از این ساختارها یا ترکیبی از آن‌ها را سفارش دهید.</p>
+      </div>
+
+      <div class="bot-cards-grid">
+        <article class="bot-card">
+          <div>
+            <div class="bot-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+            <h3>ربات ثبت سفارش</h3>
+            <p>دریافت سفارش مشتری، انتخاب محصول یا خدمت، ثبت اطلاعات، دریافت شماره تماس و ارسال سفارش برای مدیر.</p>
+          </div>
+          <button type="button" class="bot-card-btn" data-select-bot="ثبت سفارش">سفارش این نوع ربات</button>
+        </article>
+
+        <article class="bot-card">
+          <div>
+            <div class="bot-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>ربات پشتیبانی مشتریان</h3>
+            <p>پاسخ به سؤالات پرتکرار، نمایش منوهای راهنما، دسته‌بندی درخواست‌ها و انتقال پیام مشتری به پشتیبان.</p>
+          </div>
+          <button type="button" class="bot-card-btn" data-select-bot="پشتیبانی مشتریان">سفارش این نوع ربات</button>
+        </article>
+
+        <article class="bot-card">
+          <div>
+            <div class="bot-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            <h3>ربات فروش و معرفی محصولات</h3>
+            <p>نمایش محصولات و خدمات، ارائه مشخصات و قیمت، دریافت درخواست خرید و هدایت مشتری به مرحله سفارش.</p>
+          </div>
+          <button type="button" class="bot-card-btn" data-select-bot="فروش محصولات و خدمات">سفارش این نوع ربات</button>
+        </article>
+
+        <article class="bot-card">
+          <div>
+            <div class="bot-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <h3>ربات نوبت‌دهی و رزرو</h3>
+            <p>انتخاب خدمت، مشاهده زمان‌های قابل رزرو، دریافت اطلاعات مشتری و ثبت درخواست نوبت.</p>
+          </div>
+          <button type="button" class="bot-card-btn" data-select-bot="نوبت‌دهی و رزرو">سفارش این نوع ربات</button>
+        </article>
+
+        <article class="bot-card">
+          <div>
+            <div class="bot-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <h3>ربات جمع‌آوری اطلاعات و فرم‌ساز</h3>
+            <p>دریافت مرحله‌ای اطلاعات کاربران، ثبت درخواست مشاوره، نظرسنجی، ثبت‌نام و تکمیل فرم‌های اختصاصی.</p>
+          </div>
+          <button type="button" class="bot-card-btn" data-select-bot="جمع‌آوری اطلاعات">سفارش این نوع ربات</button>
+        </article>
+
+        <article class="bot-card">
+          <div>
+            <div class="bot-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <h3>ربات اطلاع‌رسانی و ارسال پیام</h3>
+            <p>ارسال اطلاعیه‌ها و پیام‌های موردنیاز به کاربران با رعایت قوانین و محدودیت‌های هر پلتفرم.</p>
+          </div>
+          <button type="button" class="bot-card-btn" data-select-bot="سایر موارد">سفارش این نوع ربات</button>
+        </article>
+
+        <article class="bot-card">
+          <div>
+            <div class="bot-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+            <h3>اتصال به سایت و ابزارهای مدیریتی</h3>
+            <p>دریافت و ثبت اطلاعات در وب‌سایت، پایگاه داده، Google Sheets یا سامانه‌های دیگر در صورت فراهم بودن دسترسی فنی.</p>
+          </div>
+          <button type="button" class="bot-card-btn" data-select-bot="اتصال به سایت و سیستم‌های دیگر">سفارش این نوع ربات</button>
+        </article>
+
+        <article class="bot-card">
+          <div>
+            <div class="bot-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <h3>ربات‌های هوشمند و هوش مصنوعی</h3>
+            <p>طراحی جریان‌های پاسخگویی هوشمند و اتصال به سرویس‌های AI برای سناریوهایی که از نظر فنی و اقتصادی به‌صرفه باشند.</p>
+          </div>
+          <button type="button" class="bot-card-btn" data-select-bot="هوشمند و مبتنی بر هوش مصنوعی">سفارش این نوع ربات</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Telegram vs Bale -->
+  <section class="bot-section" id="platform-comparison">
+    <div class="container">
+      <div class="bot-section-head">
+        <h2>ربات تلگرام یا بله؟</h2>
+        <p>انتخاب پلتفرم مناسب به محل حضور مشتریان و امکانات موردنیاز پروژه شما بستگی دارد.</p>
+      </div>
+
+      <div class="bot-compare-grid">
+        <div class="bot-compare-card">
+          <h3 style="display:flex;align-items:center;gap:8px;"><span style="color:#2AABEE;display:inline-flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>ربات تلگرام</h3>
+          <ul class="bot-clean-list">
+            <li>مناسب کسب‌وکارهایی که مخاطبانشان در تلگرام فعال هستند.</li>
+            <li>طراحی منوها و فرایندهای اختصاصی و تعاملی.</li>
+            <li>دریافت سفارش، اطلاعات و درخواست مشتری.</li>
+            <li>قابلیت اتصال به وب‌سایت و سرویس‌های خارجی متناسب با نیاز پروژه.</li>
+          </ul>
+        </div>
+        <div class="bot-compare-card">
+          <h3 style="display:flex;align-items:center;gap:8px;"><span style="color:#2ECC71;display:inline-flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2a1 1 0 0 0 1.254 1.254l3.032-.892A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1.2 14.2a.9.9 0 0 1-.636-.264l-2.6-2.6a.9.9 0 1 1 1.272-1.272l1.964 1.964 4.364-4.364a.9.9 0 1 1 1.272 1.272l-5 5a.9.9 0 0 1-.636.264z"/></svg></span>ربات بله</h3>
+          <ul class="bot-clean-list">
+            <li>مناسب کسب‌وکارهایی که با مشتریان در پیام‌رسان بله در ارتباط هستند.</li>
+            <li>طراحی منوها و فرایندهای سفارش‌گیری و پشتیبانی.</li>
+            <li>دریافت اطلاعات و ثبت درخواست‌های مشتری.</li>
+            <li>پیاده‌سازی قابلیت‌های اختصاصی متناسب با امکانات فنی API بله.</li>
+          </ul>
+        </div>
+        <div class="bot-compare-card featured">
+          <h3 style="display:flex;align-items:center;gap:8px;"><span style="color:var(--bot-gold);display:inline-flex;gap:4px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2a1 1 0 0 0 1.254 1.254l3.032-.892A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1.2 14.2a.9.9 0 0 1-.636-.264l-2.6-2.6a.9.9 0 1 1 1.272-1.272l1.964 1.964 4.364-4.364a.9.9 0 1 1 1.272 1.272l-5 5a.9.9 0 0 1-.636.264z"/></svg></span>ربات چندپلتفرمی</h3>
+          <ul class="bot-clean-list">
+            <li>طراحی فرایند مشابه برای تلگرام و بله به‌صورت هم‌زمان.</li>
+            <li>دریافت سفارش از هر دو مسیر و مدیریت یکپارچه درخواست‌ها.</li>
+            <li>مناسب کسب‌وکارهایی که مشتریانشان در هر دو پیام‌رسان حضور دارند.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="bot-note-box">
+        <strong>نکته فنی:</strong> امکانات نهایی هر ربات به نیاز پروژه و APIهای قابل استفاده در تلگرام یا بله بستگی دارد؛ بنابراین تمام قابلیت‌های دو پلتفرم لزوماً یکسان نیستند و پیش از اجرا بررسی می‌شوند.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Expandable Features -->
+  <section class="bot-section bot-section-alt" id="features">
+    <div class="container">
+      <div class="bot-section-head">
+        <h2>امکانات ربات‌های اختصاصی</h2>
+        <p>ربات شما چه امکاناتی می‌تواند داشته باشد؟ موارد زیر قابلیت‌های قابل توسعه هستند و بر اساس نیاز و توافق پروژه انتخاب می‌شوند.</p>
+      </div>
+
+      <div class="bot-features-grid">
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>منوی اختصاصی و دکمه‌های تعاملی</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>دریافت اطلاعات کاربران</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>ثبت و پیگیری سفارش</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>ارسال پیام فوری به مدیر</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>دسته‌بندی درخواست‌ها</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>اتصال به Google Sheets</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>اتصال به وب‌سایت و API</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>پنل مدیریت اختصاصی</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>ذخیره اطلاعات در پایگاه داده</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>گزارش‌گیری از سفارش‌ها</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>سیستم نوبت‌دهی</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>اتصال به سرویس‌های هوش مصنوعی</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>ارسال پیام‌های خودکار</span>
+        <span class="bot-feature-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>تعریف نقش‌های کاربری و سطح دسترسی</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Process -->
+  <section class="bot-section" id="process">
+    <div class="container">
+      <div class="bot-section-head">
+        <h2>مراحل طراحی و ساخت ربات</h2>
+        <p>فرایند همکاری از ثبت ایده تا تحویل نهایی شفاف و مرحله‌به‌مرحله است.</p>
+      </div>
+
+      <div class="bot-steps-grid">
+        <div class="bot-step-card">
+          <div class="bot-step-num">۱</div>
+          <h3>ثبت درخواست</h3>
+          <p>نوع ربات و توضیحات اولیه پروژه را از طریق فرم سایت یا بله ارسال می‌کنید.</p>
+        </div>
+        <div class="bot-step-card">
+          <div class="bot-step-num">۲</div>
+          <h3>بررسی نیازمندی‌ها</h3>
+          <p>امکانات موردنیاز، پیچیدگی فنی و روش اجرای پروژه دقیق بررسی می‌شود.</p>
+        </div>
+        <div class="bot-step-card">
+          <div class="bot-step-num">۳</div>
+          <h3>اعلام هزینه و زمان</h3>
+          <p>پس از جمع‌بندی نیازها، برآورد هزینه و زمان تحویل پروژه اعلام خواهد شد.</p>
+        </div>
+        <div class="bot-step-card">
+          <div class="bot-step-num">۴</div>
+          <h3>طراحی و توسعه</h3>
+          <p>ربات مطابق سناریوی تأییدشده ساخته و عملکرد بخش‌های آن آزمایش می‌شود.</p>
+        </div>
+        <div class="bot-step-card">
+          <div class="bot-step-num">۵</div>
+          <h3>تحویل و پشتیبانی</h3>
+          <p>ربات تحویل داده می‌شود و راهنمای استفاده و پشتیبانی اولیه ارائه می‌گردد.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Delivery Time & Support -->
+  <section class="bot-section bot-section-alt">
+    <div class="container bot-split-grid">
+      <div class="bot-highlight-box gold" id="delivery-time">
+        <span class="tag" style="margin-bottom:10px;display:inline-block;">زمان تحویل پروژه</span>
+        <h2 style="margin:0 0 12px;font-size:1.5rem;">پروژه ساده؟ یک روزه تحویل بگیرید!</h2>
+        <p style="color:var(--bot-text-muted);line-height:1.8;margin:0 0 14px;">
+          برای پروژه‌های ساده و مشخص، امکان طراحی و تحویل ربات در یک روز کاری پس از تأیید امکانات و دریافت اطلاعات و دسترسی‌های ضروری وجود دارد.
+        </p>
+        <h3 style="font-size:1rem;margin:0 0 8px;">پروژه‌های ساده (تا یک روز کاری):</h3>
+        <ul class="bot-clean-list" style="margin-bottom:14px;">
+          <li>منوی اصلی با چند گزینه مشخص و پاسخ به سؤالات پرتکرار</li>
+          <li>دریافت اطلاعات، شماره تماس و ثبت درخواست ساده</li>
+          <li>ارسال خودکار درخواست کاربران برای مدیر</li>
+        </ul>
+        <p style="color:var(--bot-text-muted);font-size:0.9rem;line-height:1.75;margin:0;">
+          <strong>پروژه‌های متوسط و پیشرفته</strong> (دارای پایگاه داده، پنل مدیریت، اتصال به سایت، پرداخت یا هوش مصنوعی) پس از بررسی فنی زمان‌بندی می‌شوند.
+        </p>
+      </div>
+
+      <div class="bot-highlight-box" id="support">
+        <span class="tag" style="margin-bottom:10px;display:inline-block;">پشتیبانی ربات</span>
+        <h2 style="margin:0 0 12px;font-size:1.5rem;">بعد از تحویل ربات تنها نمی‌مانید</h2>
+        <p style="color:var(--bot-text-muted);line-height:1.8;margin:0 0 14px;">
+          پس از تحویل پروژه، نحوه استفاده از ربات توضیح داده می‌شود و برای رفع ایرادات فنی مرتبط با امکانات توافق‌شده همراه شما هستم.
+        </p>
+        <ul class="bot-clean-list" style="margin-bottom:14px;">
+          <li>۷ روز پشتیبانی رایگان پس از تحویل نهایی برای رفع اشکالات فنی محدوده پروژه</li>
+          <li>راهنمای استفاده و توضیح عملکرد بخش‌های اصلی ربات</li>
+          <li>امکان توسعه قابلیت‌های جدید یا توافق برای نگهداری دوره‌ای</li>
+        </ul>
+        <p style="color:var(--bot-text-muted);font-size:0.9rem;line-height:1.75;margin:0;">
+          افزودن قابلیت جدید، تغییر اساسی در سناریو یا درخواست‌های خارج از توافق اولیه جزو رفع اشکال رایگان نیست و جداگانه برآورد می‌شود.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Order Form & Bale Direct Path -->
+  <section class="bot-section" id="order-form">
+    <div class="container">
+      <div class="bot-section-head">
+        <h2>سفارش طراحی ربات اختصاصی</h2>
+        <p>برای برآورد دقیق‌تر هزینه و زمان اجرا، اطلاعات زیر را تکمیل کنید. لطفاً از وارد کردن رمز عبور یا توکن API خودداری کنید.</p>
+      </div>
+
+      <div class="bot-form-wrap">
+        <div class="bot-form-card">
+          <form id="botOrderForm" novalidate>
+            <!-- Honeypot anti-spam -->
+            <input type="text" name="website_trap" class="bot-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="bot-form-grid">
+              <div class="bot-field">
+                <label for="fullName">نام و نام خانوادگی <span class="bot-req">*</span></label>
+                <input type="text" id="fullName" name="fullName" class="bot-input" required placeholder="مثال: علی رضایی">
+              </div>
+              <div class="bot-field">
+                <label for="phone">شماره موبایل <span class="bot-req">*</span></label>
+                <input type="tel" id="phone" name="phone" class="bot-input" dir="ltr" required placeholder="09123456789">
+              </div>
+              <div class="bot-field">
+                <label for="businessName">نام کسب‌وکار یا مجموعه</label>
+                <input type="text" id="businessName" name="businessName" class="bot-input" placeholder="اختیاری">
+              </div>
+              <div class="bot-field">
+                <label for="platform">ربات موردنظر</label>
+                <select id="platform" name="platform" class="bot-select">
+                  <option value="تلگرام">ربات تلگرام</option>
+                  <option value="بله">ربات بله</option>
+                  <option value="تلگرام و بله">ربات تلگرام و بله</option>
+                  <option value="نیاز به مشاوره">هنوز مطمئن نیستم، نیاز به مشاوره دارم</option>
+                </select>
+              </div>
+
+              <div class="bot-field full">
+                <span class="bot-field-label">نوع ربات (امکان انتخاب چند مورد)</span>
+                <div class="bot-checkbox-grid">
+                  <label class="bot-check-item"><input type="checkbox" name="botTypes" value="ثبت سفارش"> ثبت سفارش</label>
+                  <label class="bot-check-item"><input type="checkbox" name="botTypes" value="فروش محصولات و خدمات"> فروش محصولات و خدمات</label>
+                  <label class="bot-check-item"><input type="checkbox" name="botTypes" value="پشتیبانی مشتریان"> پشتیبانی مشتریان</label>
+                  <label class="bot-check-item"><input type="checkbox" name="botTypes" value="نوبت‌دهی و رزرو"> نوبت‌دهی و رزرو</label>
+                  <label class="bot-check-item"><input type="checkbox" name="botTypes" value="جمع‌آوری اطلاعات"> جمع‌آوری اطلاعات</label>
+                  <label class="bot-check-item"><input type="checkbox" name="botTypes" value="هوشمند و مبتنی بر هوش مصنوعی"> هوشمند و مبتنی بر هوش مصنوعی</label>
+                  <label class="bot-check-item"><input type="checkbox" name="botTypes" value="اتصال به سایت و سیستم‌های دیگر"> اتصال به سایت و سیستم‌های دیگر</label>
+                  <label class="bot-check-item"><input type="checkbox" name="botTypes" value="سایر موارد"> سایر موارد</label>
+                </div>
+              </div>
+
+              <div class="bot-field full">
+                <label for="projectDesc">توضیحات پروژه <span class="bot-req">*</span></label>
+                <textarea id="projectDesc" name="projectDesc" class="bot-textarea" required placeholder="لطفاً دقیق توضیح دهید چه رباتی نیاز دارید؟ کاربران قرار است بعد از ورود به ربات چه مراحلی را طی کنند؟ چه اطلاعاتی باید دریافت شود و در نهایت چه اتفاقی باید بیفتد؟"></textarea>
+              </div>
+
+              <div class="bot-field">
+                <label for="features">امکانات موردنیاز (اختیاری)</label>
+                <input type="text" id="features" name="features" class="bot-input" placeholder="مثال: اتصال به Google Sheets، پنل مدیریت">
+              </div>
+              <div class="bot-field">
+                <label for="siteUrl">آدرس سایت یا صفحه کسب‌وکار (اختیاری)</label>
+                <input type="text" id="siteUrl" name="siteUrl" class="bot-input" dir="ltr" placeholder="https://example.com">
+              </div>
+              <div class="bot-field">
+                <label for="budget">بودجه تقریبی (اختیاری)</label>
+                <select id="budget" name="budget" class="bot-select">
+                  <option value="نیاز به مشاوره دارم">نیاز به مشاوره دارم</option>
+                  <option value="پروژه ساده">مناسب پروژه ساده</option>
+                  <option value="پروژه متوسط">مناسب پروژه متوسط</option>
+                  <option value="پروژه پیشرفته">مناسب پروژه پیشرفته و سفارشی</option>
+                </select>
+              </div>
+              <div class="bot-field">
+                <label for="timeline">زمان مورد انتظار برای تحویل (اختیاری)</label>
+                <input type="text" id="timeline" name="timeline" class="bot-input" placeholder="مثال: تا یک روز کاری / هفته آینده">
+              </div>
+              <div class="bot-field full">
+                <label for="contactMethod">روش ترجیحی ارتباط</label>
+                <select id="contactMethod" name="contactMethod" class="bot-select">
+                  <option value="تماس تلفنی">تماس تلفنی</option>
+                  <option value="پیام در بله">پیام در بله</option>
+                  <option value="پیام در تلگرام">پیام در تلگرام</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;font-size:1rem;">ارسال درخواست و بررسی پروژه</button>
+            <div id="formStatus" class="bot-form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="bot-bale-card" id="bale-order">
+          <h3>ترجیح می‌دهید در بله سفارش خود را ثبت کنید؟</h3>
+          <p>
+            از طریق ربات سفارش‌گیری بله می‌توانید نیازتان را مرحله‌به‌مرحله (انتخاب پلتفرم، نوع ربات، توضیحات کامل، اطلاعات تماس و دریافت کد پیگیری) ارسال کنید تا مستقیماً بررسی شود.
+          </p>
+          <a href="https://ble.ir/asanrobo" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;justify-content:center;gap:8px;margin-bottom:10px;" data-bale-link data-track="click_bale_order"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2a1 1 0 0 0 1.254 1.254l3.032-.892A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1.2 14.2a.9.9 0 0 1-.636-.264l-2.6-2.6a.9.9 0 1 1 1.272-1.272l1.964 1.964 4.364-4.364a.9.9 0 1 1 1.272 1.272l-5 5a.9.9 0 0 1-.636.264z"/></svg>ثبت سفارش در بله (<bdi>@asanrobo</bdi>)</a>
+          <a href="https://t.me/asanrobo" target="_blank" rel="noopener" class="btn-outline-gold" style="width:100%;justify-content:center;gap:8px;" data-track="click_telegram_cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>گفت‌وگو در تلگرام (<bdi>@asanrobo</bdi>)</a>
+          
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="bot-section bot-section-alt" id="faq">
+    <div class="container">
+      <div class="bot-section-head">
+        <h2>سؤالات متداول طراحی ربات</h2>
+        <p>پاسخ کوتاه و شفاف به پرسش‌های پرتکرار پیش از ثبت سفارش.</p>
+      </div>
+
+      <div class="bot-faq-list">
+        <div class="bot-faq-item">
+          <button type="button" class="bot-faq-q"><span>۱. ساخت ربات تلگرام یا بله چقدر زمان می‌برد؟</span><span>+</span></button>
+          <div class="bot-faq-a">پروژه‌های ساده و دارای نیازمندی مشخص، تا یک روز کاری قابل تحویل هستند. پروژه‌های پیچیده‌تر پس از بررسی، زمان‌بندی می‌شوند.</div>
+        </div>
+        <div class="bot-faq-item">
+          <button type="button" class="bot-faq-q"><span>۲. آیا امکان ساخت ربات اختصاصی برای کسب‌وکار من وجود دارد؟</span><span>+</span></button>
+          <div class="bot-faq-a">بله، سناریو و امکانات ربات بر اساس فرایند کاری و نیازهای کسب‌وکار طراحی می‌شوند؛ البته قابلیت‌های نهایی به امکانات فنی پلتفرم وابسته است.</div>
+        </div>
+        <div class="bot-faq-item">
+          <button type="button" class="bot-faq-q"><span>۳. آیا ربات می‌تواند سفارش مشتریان را ثبت کند؟</span><span>+</span></button>
+          <div class="bot-faq-a">بله، امکان طراحی فرایند دریافت سفارش، اطلاعات مشتری و ارسال درخواست برای مدیر وجود دارد.</div>
+        </div>
+        <div class="bot-faq-item">
+          <button type="button" class="bot-faq-q"><span>۴. آیا می‌توان ربات را به سایت متصل کرد؟</span><span>+</span></button>
+          <div class="bot-faq-a">در بسیاری از پروژه‌ها امکان اتصال به سایت و سرویس‌های دارای API وجود دارد. جزئیات اتصال باید قبل از اجرا بررسی شود.</div>
+        </div>
+        <div class="bot-faq-item">
+          <button type="button" class="bot-faq-q"><span>۵. آیا ربات به هوش مصنوعی متصل می‌شود؟</span><span>+</span></button>
+          <div class="bot-faq-a">امکان طراحی برخی فرایندهای هوشمند و اتصال به سرویس‌های هوش مصنوعی وجود دارد. نوع مدل و امکانات بر اساس نیاز پروژه تعیین می‌شود.</div>
+        </div>
+        <div class="bot-faq-item">
+          <button type="button" class="bot-faq-q"><span>۶. هزینه طراحی ربات چقدر است؟</span><span>+</span></button>
+          <div class="bot-faq-a">هزینه به امکانات، پیچیدگی سناریو، زیرساخت و اتصالات موردنیاز بستگی دارد. پس از دریافت توضیحات پروژه، هزینه برآورد و اعلام می‌شود.</div>
+        </div>
+        <div class="bot-faq-item">
+          <button type="button" class="bot-faq-q"><span>۷. آیا بعد از تحویل، پشتیبانی هم ارائه می‌شود؟</span><span>+</span></button>
+          <div class="bot-faq-a">بله، ۷ روز پشتیبانی رایگان برای رفع ایرادات فنی مرتبط با امکانات توافق‌شده ارائه می‌شود. خدمات توسعه و نگهداری بیشتر قابل توافق است.</div>
+        </div>
+        <div class="bot-faq-item">
+          <button type="button" class="bot-faq-q"><span>۸. برای سفارش ربات چه اطلاعاتی باید ارائه کنم؟</span><span>+</span></button>
+          <div class="bot-faq-a">توضیح هدف ربات، فعالیت کسب‌وکار، امکانات موردانتظار و نحوه تعامل کاربران با ربات برای شروع بررسی کافی است.</div>
+        </div>
+      </div>
+
+      <!-- Internal Links -->
+      <div style="margin-top:36px;">
+        <p style="font-size:0.9rem;color:var(--bot-text-muted);margin:0;">سایر خدمات و بخش‌های مرتبط:</p>
+        <div class="bot-links-strip">
+          <a href="../services/web-design.html" class="bot-internal-link">طراحی سایت و لندینگ‌پیج</a>
+          <a href="../services/instagram-growth.html" class="bot-internal-link">رشد اینستاگرام و تولید محتوا</a>
+          <a href="../services/seo-content.html" class="bot-internal-link">سئو و بازاریابی محتوایی</a>
+          <a href="../services/instagram-video-content.html">تولید محتوا اینستاگرام</a>
+          <a href="../portfolio.html" class="bot-internal-link">نمونه‌کارها</a>
+          <a href="../about.html" class="bot-internal-link">درباره من</a>
+          <a href="../contact.html" class="bot-internal-link">تماس با من</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Final CTA -->
+  <section class="bot-section">
+    <div class="container">
+      <div class="bot-final-cta">
+        <h2>ایده‌ای برای ساخت ربات دارید؟</h2>
+        <p>فرقی نمی‌کند یک ربات ساده برای دریافت سفارش بخواهید یا یک سیستم اختصاصی برای مدیریت مشتریان؛ کافی است نیازتان را توضیح دهید تا امکان اجرا، زمان و هزینه پروژه بررسی شود.</p>
+        <div class="bot-cta-group" style="justify-content:center;">
+          <a href="#order-form" class="btn btn-gold" data-track="click_final_order_cta">ثبت سفارش ساخت ربات</a>
+          <a href="https://ble.ir/asanrobo" target="_blank" rel="noopener" class="btn-outline-gold" data-bale-link data-track="click_final_bale_cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2a1 1 0 0 0 1.254 1.254l3.032-.892A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1.2 14.2a.9.9 0 0 1-.636-.264l-2.6-2.6a.9.9 0 1 1 1.272-1.272l1.964 1.964 4.364-4.364a.9.9 0 1 1 1.272 1.272l-5 5a.9.9 0 0 1-.636.264z"/></svg>گفت‌وگو در بله</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px;">
+          <img src="../assets/images/logo.svg" alt="لوگوی amin-gholami.ir" width="38" height="38">
+          <div>امین غلامی<span>amin-gholami.ir</span></div>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;">بیش از ۱۰ سال تجربه در استراتژی بازاریابی دیجیتال، رشد اینستاگرام، طراحی سایت، سئو و توسعه ربات‌های تلگرام و بله.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px;font-size:1.05rem;">خدمات تخصصی</h3>
+        <ul class="footer-links">
+          <li><a href="../services/web-design.html">طراحی سایت و لندینگ‌پیج</a></li>
+          <li><a href="../services/seo-content.html">سئو و بازاریابی محتوایی</a></li>
+          <li><a href="../services/telegram-bale-bots.html">طراحی ربات تلگرام و بله</a></li>
+          <li><a href="../services/instagram-video-content.html">تولید محتوا اینستاگرام</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px;font-size:1.05rem;">دسترسی سریع</h3>
+        <ul class="footer-links">
+          <li><a href="../portfolio.html">نمونه‌کارها</a></li>
+          <li><a href="../about.html">درباره من</a></li>
+          <li><a href="../blog/index.html">مقالات تخصصی</a></li>
+          <li><a href="../contact.html">فرم درخواست پروژه</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px;font-size:1.05rem;">ارتباط مستقیم</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+989194873593">تلفن: <bdi>+98 919 487 3593</bdi></a></li>
+          <li><a href="https://t.me/asanrobo" target="_blank" rel="noopener">تلگرام: <bdi>@asanrobo</bdi></a></li>
+          <li><a href="https://ble.ir/asanrobo" target="_blank" rel="noopener">بله: <bdi>@asanrobo</bdi></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© ۱۴۰۵ تمامی حقوق برای amin-gholami.ir (امین غلامی) محفوظ است.</div>
+  </div>
+</footer>
+
+<a href="https://t.me/asanrobo" target="_blank" rel="noopener" class="floating-cta">
+  گفتگو در تلگرام
+</a>
+
+<script src="../assets/js/main.js"></script>
+<script>
+  (function () {
+    // تنظیمات قابل تغییر (آدرس واقعی ربات بله و اندپوینت بک‌اند را اینجا قرار دهید)
+    const SITE_CONFIG = {
+      baleBotUrl: 'https://ble.ir/asanrobo',
+      telegramUrl: 'https://t.me/asanrobo',
+      orderApiEndpoint: ''   // لینک Formspree / Web3Forms برای ایمیل، یا آدرس send-order.php / Cloudflare Worker برای تلگرام
+    };
+
+    const track = (eventName, params = {}) => {
+      if (window.dataLayer && Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: eventName, ...params });
+      }
+    };
+
+    // اتصال لینک‌های بله به متغیر قابل تنظیم (بدون لینک ساختگی)
+    const baleLinks = document.querySelectorAll('[data-bale-link]');
+    const baleNotice = document.getElementById('baleNotice');
+    if (SITE_CONFIG.baleBotUrl) {
+      baleLinks.forEach((el) => {
+        el.setAttribute('href', SITE_CONFIG.baleBotUrl);
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener');
+      });
+      if (baleNotice) baleNotice.style.display = 'none';
+    } else {
+      baleLinks.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          track('bale_link_not_configured');
+          const formSection = document.getElementById('order-form');
+          if (formSection) {
+            e.preventDefault();
+            formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // انتخاب خودکار نوع ربات از روی کارت‌ها
+    document.querySelectorAll('[data-select-bot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const typeValue = btn.getAttribute('data-select-bot');
+        const checkbox = document.querySelector(`input[name="botTypes"][value="${typeValue}"]`);
+        if (checkbox) checkbox.checked = true;
+        track('select_bot_type', { bot_type: typeValue });
+        document.getElementById('order-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ترکینگ کلیک‌های CTA
+    document.querySelectorAll('[data-track]').forEach((el) => {
+      el.addEventListener('click', () => track(el.getAttribute('data-track')));
+    });
+
+    // آکاردئون سؤالات متداول
+    document.querySelectorAll('.bot-faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.bot-faq-item');
+        const isOpen = item.classList.toggle('open');
+        track('faq_toggle', { question: btn.innerText.trim(), open: isOpen });
+      });
+    });
+
+    // اعتبارسنجی و ارسال واقعی فرم (بدون نمایش موفقیت جعلی در صورت نبود بک‌اند)
+    const form = document.getElementById('botOrderForm');
+    const statusBox = document.getElementById('formStatus');
+    let formStarted = false;
+
+    if (form) {
+      form.addEventListener('focusin', () => {
+        if (!formStarted) {
+          formStarted = true;
+          track('form_start');
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusBox.className = 'bot-form-status';
+        statusBox.textContent = '';
+
+        // Honeypot check
+        if (form.website_trap && form.website_trap.value.trim() !== '') return;
+
+        const fullName = form.fullName.value.trim();
+        const phone = form.phone.value.trim();
+        const projectDesc = form.projectDesc.value.trim();
+
+        if (!fullName || !phone || !projectDesc) {
+          statusBox.className = 'bot-form-status error';
+          statusBox.textContent = 'لطفاً فیلدهای اجباری (نام و نام خانوادگی، شماره موبایل و توضیحات پروژه) را تکمیل کنید.';
+          return;
+        }
+
+        const payload = {
+          fullName,
+          phone,
+          businessName: form.businessName.value.trim(),
+          platform: form.platform.value,
+          botTypes: Array.from(form.querySelectorAll('input[name="botTypes"]:checked')).map((i) => i.value),
+          projectDesc,
+          features: form.features.value.trim(),
+          siteUrl: form.siteUrl.value.trim(),
+          budget: form.budget.value,
+          timeline: form.timeline.value.trim(),
+          contactMethod: form.contactMethod.value,
+          submittedAt: new Date().toISOString()
+        };
+
+        if (!SITE_CONFIG.orderApiEndpoint) {
+          statusBox.className = 'bot-form-status warning';
+          statusBox.innerHTML = 'اطلاعات فرم بررسی شد، اما مسیر سرور برای ذخیره سفارش هنوز متصل نشده است (<code>orderApiEndpoint</code> خالی است). تا زمان اتصال بک‌اند، لطفاً درخواست خود را از طریق <a href="https://ble.ir/asanrobo" target="_blank" rel="noopener" style="color:var(--bot-gold);">بله (@asanrobo)</a> یا <a href="https://t.me/asanrobo" target="_blank" rel="noopener" style="color:var(--bot-gold);">تلگرام (@asanrobo)</a> ارسال کنید.';
+          return;
+        }
+
+        try {
+          const res = await fetch(SITE_CONFIG.orderApiEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('Server error');
+          const data = await res.json().catch(() => ({}));
+          track('form_submit_success', { platform: payload.platform });
+          statusBox.className = 'bot-form-status success';
+          statusBox.textContent = `درخواست شما با موفقیت ثبت شد.${data.trackingCode ? ' کد پیگیری: ' + data.trackingCode : ''} پس از بررسی، هزینه و زمان اجرای پروژه به شما اعلام خواهد شد.`;
+          form.reset();
+        } catch (err) {
+          statusBox.className = 'bot-form-status error';
+          statusBox.innerHTML = 'در ارسال درخواست خطایی رخ داد. لطفاً دوباره تلاش کنید یا از طریق <a href="https://t.me/asanrobo" target="_blank" rel="noopener" style="color:var(--bot-gold);">@asanrobo</a> پیام دهید.';
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
